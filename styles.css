@@ -1,0 +1,160 @@
+/* Daniel Schweon, personal site. Plain CSS, no build step. */
+:root{
+  --columbia:#B9D9EB;      /* signature color */
+  --columbia-deep:#7FB3D5; /* markers, accents */
+  --ink:#0F2B46;           /* deep navy text */
+  --slate:#4A5D70;         /* secondary text */
+  --link:#1F5F99;          /* links, focus */
+  --mist:#EEF5FA;          /* tile background */
+  --line:#D3E2EC;          /* hairlines */
+  --paper:#FFFFFF;
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --sans:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap:1040px;
+}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;z-index:30;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px}
+.skip:focus{left:16px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Navigation ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-family:var(--serif);font-size:1.25rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-link{display:block;padding:6px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;white-space:nowrap}
+.nav-link:hover{background:var(--mist)}
+.nav-link[aria-current="page"]{background:var(--columbia)}
+.nav-link--cta{background:var(--ink);color:#fff}
+.nav-link--cta:hover{background:var(--link)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--columbia);padding:76px 0 44px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.6vw,4.9rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 24px}
+.lede{font-size:clamp(1.15rem,1.9vw,1.32rem);line-height:1.55;max-width:38em;margin:0}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 52px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:var(--link)}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn--ghost:hover{background:rgba(255,255,255,.6)}
+
+/* ---------- Career timeline (the one bold element) ---------- */
+.timeline{display:grid;grid-template-columns:auto repeat(14,minmax(0,1fr));row-gap:8px;align-items:center;padding-top:28px;border-top:1px solid rgba(15,43,70,.2)}
+.tl-label{grid-column:1;font-size:.85rem;font-weight:600;padding-right:16px}
+.tl-label--study{grid-row:1}
+.tl-label--work{grid-row:2}
+.tl{grid-row:2;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:54px;margin:0 2px;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.2}
+.tl:hover{background:var(--link)}
+.tl--study{grid-row:1;background:var(--paper);color:var(--ink)}
+.tl--study:hover{background:var(--ink);color:#fff}
+.tl-name{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-years{font-size:.76rem;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* grid line 2 = 2013, each column is one year, line 16 = 2027 */
+.tl--gwu{grid-column:2/6}
+.tl--omm{grid-column:6/8}
+.tl--ovid{grid-column:8/10}
+.tl--nbcu{grid-column:10/14}
+.tl--lbs{grid-column:14/16}
+.tl--gemini{grid-column:15/16;padding:6px 6px}
+.tl-tick{grid-row:3;font-size:.78rem;font-variant-numeric:tabular-nums;border-left:1px solid rgba(15,43,70,.4);padding:2px 0 0 6px;margin-left:2px}
+.tl-tick--2013{grid-column:2}
+.tl-tick--2017{grid-column:6}
+.tl-tick--2021{grid-column:10}
+.tl-tick--2025{grid-column:14}
+.tl-tick--2027{grid-column:15/16;justify-self:end;border-left:0;border-right:1px solid rgba(15,43,70,.4);padding:2px 6px 0 0;margin:0 2px 0 0}
+
+/* ---------- Sections ---------- */
+.section{padding:88px 0 8px}
+.section-head{margin:0 0 32px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.1;margin:0}
+h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;margin:0}
+.when{margin:0 0 6px;font-size:.92rem;font-weight:500;color:var(--slate);font-variant-numeric:tabular-nums}
+.where{margin:2px 0 14px;color:var(--slate)}
+.tile{background:var(--mist);border-radius:4px;padding:24px 26px}
+.tile p{margin:0 0 10px}
+.tile p:last-child{margin-bottom:0}
+.facts{margin:0;padding-left:1.1em}
+.facts li{margin-bottom:4px}
+.facts li::marker,.job li::marker{color:var(--columbia-deep)}
+
+/* Education: lead degree on the left, exchange and BA stacked on the right */
+.edu{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:16px}
+.tile--lead{grid-row:1/3;background:var(--ink);color:#fff;padding:32px}
+.tile--lead h3{font-family:var(--serif);font-weight:400;font-size:1.9rem}
+.tile--lead .when,.tile--lead .where{color:#C9DDEB}
+.tile--lead .degree{font-size:1.15rem}
+.tile--lead .facts li::marker{color:var(--columbia)}
+.degree{font-weight:600}
+
+/* Experience */
+.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 32px;padding:34px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:4px}
+.job .when{padding-top:5px;margin:0}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px}
+.job h3{font-size:1.4rem}
+.job-where{color:var(--slate);white-space:nowrap}
+.role{font-weight:600;margin:6px 0 2px}
+.about{color:var(--slate);font-style:italic;margin:0 0 14px}
+.job ul{margin:0;padding-left:1.1em;max-width:70ch}
+.job li{margin:0 0 9px}
+
+/* Additional information */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile--wide{grid-column:span 2}
+.more h3{font-size:1.1rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.93rem}
+.plain{list-style:none;margin:0;padding:0}
+.plain li{margin-bottom:6px}
+
+/* ---------- Portfolio gallery ---------- */
+.hero--page{padding:64px 0 56px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+.card-cover{background:var(--columbia);padding:28px 24px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end}
+.card--venture .card-cover{background:var(--ink);color:#fff}
+.card-kind{font-size:.85rem;font-weight:600;margin:0 0 6px}
+.card-cover h2{font-size:1.75rem}
+.card-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card-body p{margin:0}
+.card-status{margin-top:auto;font-size:.92rem;color:var(--slate);font-weight:500}
+
+/* ---------- Footer ---------- */
+.footer{margin-top:104px;background:var(--ink);color:#C9DDEB;padding:40px 0;font-size:.95rem}
+.footer a{color:#fff}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.footer p{margin:0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:860px){
+  .edu{grid-template-columns:1fr}
+  .tile--lead{grid-row:auto}
+  .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  html{scroll-padding-top:112px}
+  .nav-inner{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px;padding-bottom:8px}
+  .nav-inner > nav{width:100%;min-width:0}
+  .nav-links{overflow-x:auto;scrollbar-width:none;margin-left:-12px;padding-right:12px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .hero{padding-top:52px}
+  .timeline{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .timeline .tl-name{white-space:normal}
+  .tl-label,.tl-tick{display:none}
+  .timeline .tl{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:46px;margin:0;padding:8px 14px}
+  .job{grid-template-columns:1fr}
+  .section{padding-top:68px}
+}
+@media (max-width:560px){
+  .more{grid-template-columns:1fr}
+  .tile--wide{grid-column:auto}
+  .tile,.tile--lead{padding:22px}
+}
