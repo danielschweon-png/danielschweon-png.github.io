@@ -94,6 +94,17 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .tile--lead .facts li::marker{color:var(--columbia)}
 .degree{font-weight:600}
 
+/* MBA classes: Columbia as a short dark column, LBS grouped by subject */
+.classes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
+.school{background:var(--mist);border-radius:4px;padding:28px 30px 30px}
+.school:first-child{background:var(--columbia)}
+.school:first-child .when{color:var(--ink)}
+.school h3{font-family:var(--serif);font-weight:400;font-size:1.55rem}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:20px}
+.subjects--one{grid-template-columns:minmax(0,1fr)}
+.subjects h4{margin:0 0 8px;font-size:1rem;font-weight:700}
+.subjects li{line-height:1.4;margin-bottom:8px}
+
 /* Experience */
 .job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 32px;padding:34px 0;border-top:1px solid var(--line)}
 .job:first-of-type{border-top:0;padding-top:4px}
@@ -122,9 +133,14 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .card-cover{background:var(--columbia);padding:28px 24px 22px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end}
 .card--venture .card-cover{background:var(--ink);color:#fff}
 .card-kind{font-size:.85rem;font-weight:600;margin:0 0 6px}
-.card-cover h2{font-size:1.75rem}
+.card-cover h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.12}
 .card-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
 .card-body p{margin:0}
+.gallery-note{margin:20px 0 0;color:var(--slate)}
+/* Accomplishments: figure and sentence, two columns of hairline rows */
+.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;list-style:none;margin:-8px 0 0;padding:0}
+.wins li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.win-figure{font-family:var(--serif);font-size:1.85rem;line-height:1.1;white-space:nowrap}
 .card-status{margin-top:auto;font-size:.92rem;color:var(--slate);font-weight:500}
 
 /* ---------- Footer ---------- */
@@ -135,7 +151,7 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
-  .edu{grid-template-columns:1fr}
+  .edu,.classes,.wins{grid-template-columns:minmax(0,1fr)}
   .tile--lead{grid-row:auto}
   .more{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -154,7 +170,8 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
   .section{padding-top:68px}
 }
 @media (max-width:560px){
-  .more{grid-template-columns:1fr}
+  .more,.subjects{grid-template-columns:minmax(0,1fr)}
+  .wins li{grid-template-columns:minmax(0,1fr)}
   .tile--wide{grid-column:auto}
   .tile,.tile--lead{padding:22px}
 }
