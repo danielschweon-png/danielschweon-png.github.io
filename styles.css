@@ -94,16 +94,32 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .tile--lead .facts li::marker{color:var(--columbia)}
 .degree{font-weight:600}
 
-/* MBA classes: Columbia as a short dark column, LBS grouped by subject */
-.classes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
-.school{background:var(--mist);border-radius:4px;padding:28px 30px 30px}
-.school:first-child{background:var(--columbia)}
-.school:first-child .when{color:var(--ink)}
-.school h3{font-family:var(--serif);font-weight:400;font-size:1.55rem}
-.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:20px}
-.subjects--one{grid-template-columns:minmax(0,1fr)}
-.subjects h4{margin:0 0 8px;font-size:1rem;font-weight:700}
-.subjects li{line-height:1.4;margin-bottom:8px}
+/* MBA classes: grouped by subject, the school under each title */
+.section-head--split{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 32px}
+.school-key{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0 0 4px;font-size:.92rem;color:var(--slate)}
+.school-key li{display:flex;align-items:center;gap:8px}
+.key,.course-school::before{width:10px;height:10px;border-radius:3px;background:var(--ink);flex:none}
+.key--cbs,.course-school--cbs::before{background:var(--columbia-deep)}
+.subject{margin-top:64px}
+.subject:first-of-type{margin-top:8px}
+.subject-title{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.2;margin:0 0 14px}
+.course{display:grid;grid-template-columns:270px minmax(0,1fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.course h4{margin:0;font-size:1.08rem;font-weight:700;line-height:1.3}
+.course-school{display:flex;align-items:center;gap:8px;margin:7px 0 0;font-size:.9rem;color:var(--slate)}
+.course-school::before{content:""}
+.course-body{max-width:68ch}
+.course-body > p{margin:0 0 8px}
+.course-body > p:last-child{margin-bottom:0}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) 10.5rem;gap:8px 28px;margin-top:18px;padding:22px 24px;border-radius:4px;background:var(--ink);color:#fff}
+.feature p{margin:0}
+.feature-text p + p{margin-top:8px}
+.feature-kind{font-size:.88rem;font-weight:500;color:#C9DDEB}
+.feature .feature-title{font-family:var(--serif);font-size:1.4rem;line-height:1.2;margin-top:2px}
+.feature a{color:var(--columbia)}
+.feature a:hover{color:#fff}
+.feature-figure{display:flex;flex-direction:column;gap:4px;padding-left:22px;border-left:1px solid rgba(185,217,235,.35)}
+.fig{font-family:var(--serif);font-size:2.1rem;line-height:1.05;color:var(--columbia);white-space:nowrap}
+.fig-label{font-size:.86rem;line-height:1.4;color:#C9DDEB}
 
 /* Experience */
 .job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 32px;padding:34px 0;border-top:1px solid var(--line)}
@@ -143,6 +159,28 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .win-figure{font-family:var(--serif);font-size:1.85rem;line-height:1.1;white-space:nowrap}
 .card-status{margin-top:auto;font-size:.92rem;color:var(--slate);font-weight:500}
 
+/* ---------- AI Portfolio ---------- */
+.section-intro{margin:-12px 0 24px;color:var(--slate);max-width:62ch}
+.case{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.case-win{display:inline-block;margin:0 0 18px;padding:8px 16px;border-radius:12px;background:var(--columbia);font-weight:600;font-size:.95rem;line-height:1.4}
+.case-intro{font-size:1.18rem;line-height:1.55;margin:0}
+.case-block{margin-top:30px}
+.case-block h3{font-size:1.12rem;margin-bottom:8px}
+.case-block p{margin:0 0 10px;max-width:64ch}
+.case-figures{position:sticky;top:84px;background:var(--ink);color:#fff;border-radius:4px;padding:26px 28px 24px}
+.case-figures-title{margin:0 0 18px;font-weight:600;color:#C9DDEB}
+.case-figures dl{margin:0;display:grid;gap:16px}
+.case-figures dt{font-family:var(--serif);font-size:2rem;line-height:1.05;color:var(--columbia)}
+.case-figures dd{margin:3px 0 0;font-size:.95rem;line-height:1.4}
+.case-figures-note{margin:20px 0 0;padding-top:14px;border-top:1px solid rgba(185,217,235,.35);font-size:.9rem;color:#C9DDEB}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tools--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card--private .card-cover{background:var(--mist)}
+.card-list{margin:0;padding-left:1.1em}
+.card-list li{margin-bottom:6px}
+.card-list li::marker{color:var(--columbia-deep)}
+.card-tech{font-size:.92rem;color:var(--slate)}
+
 /* ---------- Footer ---------- */
 .footer{margin-top:104px;background:var(--ink);color:#C9DDEB;padding:40px 0;font-size:.95rem}
 .footer a{color:#fff}
@@ -151,7 +189,9 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 
 /* ---------- Responsive ---------- */
 @media (max-width:860px){
-  .edu,.classes,.wins{grid-template-columns:minmax(0,1fr)}
+  .edu,.wins,.case,.tools,.tools--two{grid-template-columns:minmax(0,1fr)}
+  .case-figures{position:static}
+  .course{grid-template-columns:220px minmax(0,1fr);gap:8px 28px}
   .tile--lead{grid-row:auto}
   .more{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -167,10 +207,13 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
   .tl-label,.tl-tick{display:none}
   .timeline .tl{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:46px;margin:0;padding:8px 14px}
   .job{grid-template-columns:1fr}
+  .course{grid-template-columns:minmax(0,1fr)}
   .section{padding-top:68px}
 }
 @media (max-width:560px){
-  .more,.subjects{grid-template-columns:minmax(0,1fr)}
+  .more{grid-template-columns:minmax(0,1fr)}
+  .feature{grid-template-columns:minmax(0,1fr);padding:20px}
+  .feature-figure{padding:14px 0 0;border-left:0;border-top:1px solid rgba(185,217,235,.35)}
   .wins li{grid-template-columns:minmax(0,1fr)}
   .tile--wide{grid-column:auto}
   .tile,.tile--lead{padding:22px}
