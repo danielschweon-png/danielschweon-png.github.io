@@ -110,6 +110,10 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .course-body{max-width:68ch}
 .course-body > p{margin:0 0 8px}
 .course-body > p:last-child{margin-bottom:0}
+.points{margin:0;padding-left:1.1em}
+.points li{margin:0 0 6px}
+.points li:last-child{margin-bottom:0}
+.points li::marker{color:var(--columbia-deep)}
 .feature{display:grid;grid-template-columns:minmax(0,1fr) 10.5rem;gap:8px 28px;margin-top:18px;padding:22px 24px;border-radius:4px;background:var(--ink);color:#fff}
 .feature p{margin:0}
 .feature-text p + p{margin-top:8px}
@@ -136,6 +140,7 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 /* Additional information */
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tile--wide{grid-column:span 2}
+.tile--full{grid-column:1/-1}
 .more h3{font-size:1.1rem;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.93rem}
