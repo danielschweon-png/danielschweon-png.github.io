@@ -47,24 +47,25 @@ a:hover{text-decoration-thickness:2px}
 .btn--ghost:hover{background:rgba(255,255,255,.6)}
 
 /* ---------- Career timeline (the one bold element) ---------- */
-.timeline{display:grid;grid-template-columns:auto repeat(14,minmax(0,1fr));row-gap:8px;align-items:center;padding-top:28px;border-top:1px solid rgba(15,43,70,.2)}
+.timeline{display:grid;grid-template-columns:auto repeat(4,minmax(0,.85fr)) repeat(4,minmax(0,1.05fr)) repeat(4,minmax(0,.85fr)) minmax(0,1.2fr) minmax(0,2.4fr);row-gap:8px;align-items:center;padding-top:28px;border-top:1px solid rgba(15,43,70,.2)}
 .tl-label{grid-column:1;font-size:.85rem;font-weight:600;padding-right:16px}
-.tl-label--study{grid-row:1}
-.tl-label--work{grid-row:2}
-.tl{grid-row:2;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:54px;margin:0 2px;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.2}
+.tl-label--study{grid-row:1/3}
+.tl-label--work{grid-row:3}
+.tl{grid-row:3;display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:54px;margin:0 2px;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;line-height:1.2}
 .tl:hover{background:var(--link)}
 .tl--study{grid-row:1;background:var(--paper);color:var(--ink)}
 .tl--study:hover{background:var(--ink);color:#fff}
-.tl-name{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-name{font-weight:600;font-size:.9rem}
 .tl-years{font-size:.76rem;opacity:.8;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* grid line 2 = 2013, each column is one year, line 16 = 2027 */
+/* grid line 2 = 2013, each column is one year, line 16 = 2027; recent years get wider columns so full names fit */
 .tl--gwu{grid-column:2/6}
 .tl--omm{grid-column:6/8}
 .tl--ovid{grid-column:8/10}
 .tl--nbcu{grid-column:10/14}
 .tl--lbs{grid-column:14/16}
-.tl--gemini{grid-column:15/16;padding:6px 6px}
-.tl-tick{grid-row:3;font-size:.78rem;font-variant-numeric:tabular-nums;border-left:1px solid rgba(15,43,70,.4);padding:2px 0 0 6px;margin-left:2px}
+.tl--cbs{grid-row:2;grid-column:15/16}
+.tl--gemini{grid-column:15/16}
+.tl-tick{grid-row:4;font-size:.78rem;font-variant-numeric:tabular-nums;border-left:1px solid rgba(15,43,70,.4);padding:2px 0 0 6px;margin-left:2px}
 .tl-tick--2013{grid-column:2}
 .tl-tick--2017{grid-column:6}
 .tl-tick--2021{grid-column:10}
@@ -84,6 +85,14 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .facts{margin:0;padding-left:1.1em}
 .facts li{margin-bottom:4px}
 .facts li::marker,.job li::marker{color:var(--columbia-deep)}
+
+/* About me */
+.bio-stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 32px;padding:30px 0;border-top:1px solid var(--line)}
+.bio-stage:first-child{border-top:0;padding-top:4px}
+.bio-stage .when{padding-top:5px;margin:0}
+.bio-stage h3{font-size:1.3rem;margin-bottom:10px}
+.bio-stage p{margin:0 0 12px;max-width:68ch}
+.bio-stage p:last-child{margin-bottom:0}
 
 /* Education: lead degree on the left, exchange and BA stacked on the right */
 .edu{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:16px}
@@ -136,6 +145,7 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
 .about{color:var(--slate);font-style:italic;margin:0 0 14px}
 .job ul{margin:0;padding-left:1.1em;max-width:70ch}
 .job li{margin:0 0 9px}
+.job-sub{margin:16px 0 8px;font-family:inherit;font-size:1rem;font-weight:600}
 
 /* Additional information */
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -211,7 +221,7 @@ h3{font-family:var(--sans);font-weight:700;font-size:1.25rem;line-height:1.25;ma
   .timeline .tl-name{white-space:normal}
   .tl-label,.tl-tick{display:none}
   .timeline .tl{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;min-height:46px;margin:0;padding:8px 14px}
-  .job{grid-template-columns:1fr}
+  .job,.bio-stage{grid-template-columns:1fr}
   .course{grid-template-columns:minmax(0,1fr)}
   .section{padding-top:68px}
 }
